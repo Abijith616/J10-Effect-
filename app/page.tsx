@@ -1,3 +1,4 @@
+import { Clients } from "./components/clients";
 import { HeroFilm } from "./components/hero-film";
 import { Work } from "./components/work";
 import { CONTACT_EMAIL, CONTACT_HREF } from "./contact";
@@ -33,6 +34,8 @@ export default function Home() {
       </section>
 
       <Work />
+
+      <Clients />
 
       <section className="offers" id="hire" aria-labelledby="offers-heading">
         <h2 id="offers-heading">What you can hire us for</h2>

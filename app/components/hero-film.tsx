@@ -92,6 +92,7 @@ export function HeroFilm() {
         </a>
         <div>
           <a href="#work">Work</a>
+          <a href="#clients">Clients</a>
           <a href="#hire">Hire us</a>
           <a href={CONTACT_HREF}>Email us</a>
         </div>

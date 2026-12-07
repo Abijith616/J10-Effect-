@@ -202,6 +202,39 @@ h1, h2, .wordmark, .contact-email, .offers dt {
 .reels .film-title { font-size: 19px; }
 .reels .film-detail { font-size: 15px; }
 
+.clients { background: var(--umber); padding: clamp(64px, 8vw, 120px) var(--gutter); }
+.clients h2 { margin: 0 0 clamp(28px, 3vw, 44px); font-size: clamp(44px, 5.6vw, 88px); line-height: 0.92; }
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid rgb(247 239 226 / 22%);
+  border-bottom: 2px solid rgb(247 239 226 / 22%);
+}
+.client-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(160px, 16vw, 220px);
+  padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px);
+  border-right: 1px solid rgb(247 239 226 / 16%);
+}
+.client-mark:last-child { border-right: 0; }
+.client-mark img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(145px, 100%);
+  max-height: 112px;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.client-mark--wide img { max-width: min(210px, 100%); max-height: 80px; }
+.client-mark:hover img { opacity: 1; transform: scale(1.03); }
+
 .player {
   width: min(94vw, calc((100dvh - 96px) * 16 / 9));
   max-width: none;
@@ -277,7 +310,8 @@ h1, h2, .wordmark, .contact-email, .offers dt {
 @media (max-width: 800px) {
   body { font-size: 17px; }
   .hero { min-height: 0; justify-content: flex-start; padding: 0; background: var(--sandstone); color: var(--umber); }
-  .site-nav { position: static; padding: 14px 16px; font-size: 15px; }
+  .site-nav { position: static; padding: 14px 16px; font-size: 15px; gap: 12px; }
+  .site-nav div { gap: 14px; }
   .wordmark { font-size: 26px; }
   .hero-copy { display: contents; }
   .hero-copy h1 { order: 1; padding: 8px 16px 16px; font-size: 19.4vw; line-height: 0.86; }
@@ -294,10 +328,22 @@ h1, h2, .wordmark, .contact-email, .offers dt {
   .idea { background: var(--umber); color: var(--chalk); }
   .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .film-title { font-size: 20px; }
+  .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .client-mark {
+    min-height: 140px;
+    padding: 24px 16px;
+    border-bottom: 1px solid rgb(247 239 226 / 16%);
+  }
+  .client-mark:nth-child(2n) { border-right: 0; }
+  .client-mark:nth-last-child(-n + 2) { border-bottom: 0; }
+  .client-mark img { max-width: min(124px, 100%); max-height: 92px; }
+  .client-mark--wide img { max-width: min(168px, 100%); max-height: 64px; }
   .offers dl > div { grid-template-columns: 1fr; }
   .contact-email { font-size: 10.4vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .client-mark img { transition: none; }
+  .client-mark:hover img { transform: none; }
 }
